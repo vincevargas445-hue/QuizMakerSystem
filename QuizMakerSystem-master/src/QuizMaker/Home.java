@@ -17,57 +17,6 @@ public class Home extends javax.swing.JFrame {
      */
     public Home() {
         initComponents();
-        initializeManageQuizTable();
-
-        // Navigation buttons for the existing sidebar.
-        jButton7.addActionListener(evt -> jTabbedPane2.setSelectedIndex(3));
-        jButton6.addActionListener(evt -> jTabbedPane2.setSelectedIndex(4));
-    }
-
-    /** Adds the quiz list and displays each quiz's total score. */
-    private void initializeManageQuizTable() {
-        String[] columns = {
-            "No.", "Quiz Title", "Subject", "No. of Questions",
-            "Date Created", "Total Scores"
-        };
-
-        // These are sample rows. Replace/update them with your saved quiz data
-        // when your quiz storage and scoring logic are connected.
-        Object[][] rows = {
-            {1, "Math Quiz 1", "Mathematics", 5, "2025-10-01", "80"},
-            {2, "Science Quiz", "Science", 5, "2025-10-02", "95"},
-            {3, "English Quiz", "English", 5, "2025-10-03", "70"},
-            {4, "MAPEH Quiz", "MAPEH", 5, "2025-10-04", "90"}
-        };
-
-        javax.swing.table.DefaultTableModel model =
-            new javax.swing.table.DefaultTableModel(rows, columns) {
-                @Override
-                public boolean isCellEditable(int row, int column) {
-                    return false;
-                }
-            };
-
-        javax.swing.JTable quizTable = new javax.swing.JTable(model);
-        quizTable.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
-        quizTable.setRowHeight(38);
-        quizTable.getTableHeader().setFont(
-            new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
-        quizTable.getTableHeader().setReorderingAllowed(false);
-        quizTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        quizTable.setFillsViewportHeight(true);
-
-        javax.swing.JScrollPane scrollPane = new javax.swing.JScrollPane(quizTable);
-        scrollPane.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 25, 25, 25));
-
-        // Replace the original title-only placeholder with a title and table.
-        jPanel8.removeAll();
-        jPanel8.setLayout(new java.awt.BorderLayout(10, 10));
-        jPanel8.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 25, 20, 25));
-        jPanel8.add(jLabel47, java.awt.BorderLayout.NORTH);
-        jPanel8.add(scrollPane, java.awt.BorderLayout.CENTER);
-        jPanel8.revalidate();
-        jPanel8.repaint();
     }
 
     /**
@@ -166,6 +115,8 @@ public class Home extends javax.swing.JFrame {
         jPanel10 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
         jLabel47 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
         jPanel22 = new javax.swing.JPanel();
         jPanel19 = new javax.swing.JPanel();
         jLabel49 = new javax.swing.JLabel();
@@ -895,27 +846,77 @@ public class Home extends javax.swing.JFrame {
 
         jTabbedPane2.addTab("Take Quiz", jPanel5);
 
-        jPanel8.setBackground(new java.awt.Color(204, 204, 204));
+        jPanel8.setBackground(new java.awt.Color(245, 246, 250));
 
         jLabel47.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
-        jLabel47.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel47.setForeground(new java.awt.Color(35, 35, 70));
         jLabel47.setText("Manage Quiz");
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {1, "Math Quiz 1", "Mathematics", 5, "2025-10-01", "4 / 5"},
+                {2, "Science Quiz", "Science", 5, "2025-10-02", "5 / 5"},
+                {3, "English Quiz", "English", 5, "2025-10-03", "3 / 5"},
+                {4, "MAPEH Quiz", "MAPEH", 5, "2025-10-04", "4 / 5"}
+            },
+            new String [] {
+                "No.", "Quiz Title", "Subject", "No. of Questions",
+                "Date Created", "Total Score"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.Integer.class, java.lang.String.class,
+                java.lang.String.class, java.lang.Integer.class,
+                java.lang.String.class, java.lang.String.class
+            };
+
+            @Override
+            public Class getColumnClass(int columnIndex) {
+                return types[columnIndex];
+            }
+
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
+        jTable1.setFont(new java.awt.Font("Segoe UI", 0, 13));
+        jTable1.setRowHeight(34);
+        jTable1.setShowGrid(true);
+        jTable1.setShowHorizontalLines(true);
+        jTable1.setShowVerticalLines(true);
+        jTable1.setGridColor(new java.awt.Color(205, 210, 220));
+        jTable1.setIntercellSpacing(new java.awt.Dimension(1, 1));
+        jTable1.setSelectionBackground(new java.awt.Color(225, 232, 255));
+        jTable1.setSelectionForeground(new java.awt.Color(35, 35, 70));
+        jTable1.setFillsViewportHeight(true);
+        jTable1.setAutoCreateRowSorter(true);
+        jTable1.getTableHeader().setFont(new java.awt.Font("Segoe UI", 1, 13));
+        jTable1.getTableHeader().setReorderingAllowed(false);
+
+        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(
+            new java.awt.Color(190, 195, 210)));
 
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);
         jPanel8Layout.setHorizontalGroup(
             jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel8Layout.createSequentialGroup()
-                .addGap(61, 61, 61)
-                .addComponent(jLabel47)
-                .addContainerGap(1117, Short.MAX_VALUE))
+                .addGap(40, 40, 40)
+                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel47)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 1200, Short.MAX_VALUE))
+                .addGap(40, 40, 40))
         );
         jPanel8Layout.setVerticalGroup(
             jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel8Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
+                .addGap(20, 20, 20)
                 .addComponent(jLabel47)
-                .addContainerGap(699, Short.MAX_VALUE))
+                .addGap(25, 25, 25)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(80, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
@@ -1183,6 +1184,8 @@ public class Home extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
     private javax.swing.JProgressBar jProgressBar1;
     private javax.swing.JRadioButton jRadioButton1;
     private javax.swing.JRadioButton jRadioButton2;
