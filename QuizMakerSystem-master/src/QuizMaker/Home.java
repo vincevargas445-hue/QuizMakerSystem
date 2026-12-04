@@ -120,6 +120,8 @@ public class Home extends javax.swing.JFrame {
         jPanel22 = new javax.swing.JPanel();
         jPanel19 = new javax.swing.JPanel();
         jLabel49 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable2 = new javax.swing.JTable();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
@@ -854,20 +856,20 @@ public class Home extends javax.swing.JFrame {
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {1, "Math Quiz 1", "Mathematics", 5, "2025-10-01", "4 / 5"},
-                {2, "Science Quiz", "Science", 5, "2025-10-02", "5 / 5"},
-                {3, "English Quiz", "English", 5, "2025-10-03", "3 / 5"},
-                {4, "MAPEH Quiz", "MAPEH", 5, "2025-10-04", "4 / 5"}
+                {1, "Math Quiz 1", "Mathematics", 5, "2025-10-01"},
+                {2, "Science Quiz", "Science", 5, "2025-10-02"},
+                {3, "English Quiz", "English", 5, "2025-10-03"},
+                {4, "MAPEH Quiz", "MAPEH", 5, "2025-10-04"}
             },
             new String [] {
                 "No.", "Quiz Title", "Subject", "No. of Questions",
-                "Date Created", "Total Score"
+                "Date Created"
             }
         ) {
             Class[] types = new Class [] {
                 java.lang.Integer.class, java.lang.String.class,
                 java.lang.String.class, java.lang.Integer.class,
-                java.lang.String.class, java.lang.String.class
+                java.lang.String.class
             };
 
             @Override
@@ -934,27 +936,77 @@ public class Home extends javax.swing.JFrame {
 
         jTabbedPane2.addTab("Manage quiz", jPanel10);
 
-        jPanel19.setBackground(new java.awt.Color(204, 204, 204));
+        jPanel19.setBackground(new java.awt.Color(245, 246, 250));
 
         jLabel49.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
-        jLabel49.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel49.setText("Manage Quiz");
+        jLabel49.setForeground(new java.awt.Color(35, 35, 70));
+        jLabel49.setText("View Score");
+
+        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {"Math Quiz 1", "Mathematics", 5, 4, 1, "4 / 5 (80%)"},
+                {"Science Quiz", "Science", 5, 5, 0, "5 / 5 (100%)"},
+                {"English Quiz", "English", 5, 3, 2, "3 / 5 (60%)"},
+                {"MAPEH Quiz", "MAPEH", 5, 4, 1, "4 / 5 (80%)"}
+            },
+            new String [] {
+                "Quiz Title", "Subject", "Total Questions",
+                "Correct Answers", "Wrong Answers", "Total Score"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class,
+                java.lang.Integer.class, java.lang.Integer.class,
+                java.lang.Integer.class, java.lang.String.class
+            };
+
+            @Override
+            public Class getColumnClass(int columnIndex) {
+                return types[columnIndex];
+            }
+
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
+        jTable2.setFont(new java.awt.Font("Segoe UI", 0, 13));
+        jTable2.setRowHeight(34);
+        jTable2.setShowGrid(true);
+        jTable2.setShowHorizontalLines(true);
+        jTable2.setShowVerticalLines(true);
+        jTable2.setGridColor(new java.awt.Color(205, 210, 220));
+        jTable2.setIntercellSpacing(new java.awt.Dimension(1, 1));
+        jTable2.setSelectionBackground(new java.awt.Color(225, 232, 255));
+        jTable2.setSelectionForeground(new java.awt.Color(35, 35, 70));
+        jTable2.setFillsViewportHeight(true);
+        jTable2.setAutoCreateRowSorter(true);
+        jTable2.getTableHeader().setFont(new java.awt.Font("Segoe UI", 1, 13));
+        jTable2.getTableHeader().setReorderingAllowed(false);
+
+        jScrollPane2.setViewportView(jTable2);
+        jScrollPane2.setBorder(javax.swing.BorderFactory.createLineBorder(
+            new java.awt.Color(190, 195, 210)));
 
         javax.swing.GroupLayout jPanel19Layout = new javax.swing.GroupLayout(jPanel19);
         jPanel19.setLayout(jPanel19Layout);
         jPanel19Layout.setHorizontalGroup(
             jPanel19Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel19Layout.createSequentialGroup()
-                .addGap(61, 61, 61)
-                .addComponent(jLabel49)
-                .addContainerGap(1117, Short.MAX_VALUE))
+                .addGap(40, 40, 40)
+                .addGroup(jPanel19Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel49)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 1200, Short.MAX_VALUE))
+                .addGap(40, 40, 40))
         );
         jPanel19Layout.setVerticalGroup(
             jPanel19Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel19Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
+                .addGap(20, 20, 20)
                 .addComponent(jLabel49)
-                .addContainerGap(699, Short.MAX_VALUE))
+                .addGap(25, 25, 25)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(80, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel22Layout = new javax.swing.GroupLayout(jPanel22);
@@ -1185,7 +1237,9 @@ public class Home extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
+    private javax.swing.JTable jTable2;
     private javax.swing.JProgressBar jProgressBar1;
     private javax.swing.JRadioButton jRadioButton1;
     private javax.swing.JRadioButton jRadioButton2;

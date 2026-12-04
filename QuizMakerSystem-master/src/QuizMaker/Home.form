@@ -1570,20 +1570,18 @@
                     <Component class="javax.swing.JTable" name="jTable1">
                       <Properties>
                         <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                          <Table columnCount="6" rowCount="4">
+                          <Table columnCount="5" rowCount="4">
                             <Column editable="false" title="No." type="java.lang.Integer" />
                             <Column editable="false" title="Quiz Title" type="java.lang.String" />
                             <Column editable="false" title="Subject" type="java.lang.String" />
                             <Column editable="false" title="No. of Questions" type="java.lang.Integer" />
                             <Column editable="false" title="Date Created" type="java.lang.String" />
-                            <Column editable="false" title="Total Score" type="java.lang.String" />
                             <Row>
                               <Cell value="1" />
                               <Cell value="Math Quiz 1" />
                               <Cell value="Mathematics" />
                               <Cell value="5" />
                               <Cell value="2025-10-01" />
-                              <Cell value="4 / 5" />
                             </Row>
                             <Row>
                               <Cell value="2" />
@@ -1591,7 +1589,6 @@
                               <Cell value="Science" />
                               <Cell value="5" />
                               <Cell value="2025-10-02" />
-                              <Cell value="5 / 5" />
                             </Row>
                             <Row>
                               <Cell value="3" />
@@ -1599,7 +1596,6 @@
                               <Cell value="English" />
                               <Cell value="5" />
                               <Cell value="2025-10-03" />
-                              <Cell value="3 / 5" />
                             </Row>
                             <Row>
                               <Cell value="4" />
@@ -1607,7 +1603,6 @@
                               <Cell value="MAPEH" />
                               <Cell value="5" />
                               <Cell value="2025-10-04" />
-                              <Cell value="4 / 5" />
                             </Row>
                           </Table>
                         </Property>
@@ -1653,25 +1648,34 @@
             <Container class="javax.swing.JPanel" name="jPanel19">
               <Properties>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="cc" green="cc" red="cc" type="rgb" />
+                  <Color blue="fa" green="f6" red="f5" type="rgb" />
                 </Property>
               </Properties>
               <Layout>
                 <DimensionLayout dim="0">
                   <Group type="103" groupAlignment="0" attributes="0">
-                    <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="61" max="-2" attributes="0" />
-                      <Component id="jLabel49" min="-2" max="-2" attributes="0" />
-                      <EmptySpace pref="1117" max="32767" attributes="0" />
+                    <Group type="102" attributes="0">
+                      <EmptySpace min="-2" pref="40" max="-2" attributes="0" />
+                      <Group type="103" groupAlignment="0" attributes="0">
+                        <Group type="102" attributes="0">
+                          <Component id="jLabel49" min="-2" max="-2" attributes="0" />
+                        </Group>
+                        <Group type="102" attributes="0">
+                          <Component id="jScrollPane2" min="-2" pref="1200" max="32767" attributes="0" />
+                        </Group>
+                      </Group>
+                      <EmptySpace min="-2" pref="40" max="-2" attributes="0" />
                     </Group>
                   </Group>
                 </DimensionLayout>
                 <DimensionLayout dim="1">
                   <Group type="103" groupAlignment="0" attributes="0">
-                    <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="15" max="-2" attributes="0" />
+                    <Group type="102" attributes="0">
+                      <EmptySpace min="-2" pref="20" max="-2" attributes="0" />
                       <Component id="jLabel49" min="-2" max="-2" attributes="0" />
-                      <EmptySpace pref="699" max="32767" attributes="0" />
+                      <EmptySpace min="-2" pref="25" max="-2" attributes="0" />
+                      <Component id="jScrollPane2" min="-2" pref="520" max="-2" attributes="0" />
+                      <EmptySpace min="-2" pref="80" max="32767" attributes="0" />
                     </Group>
                   </Group>
                 </DimensionLayout>
@@ -1688,6 +1692,64 @@
                     <Property name="text" type="java.lang.String" value="Manage Quiz" />
                   </Properties>
                 </Component>
+                <Container class="javax.swing.JScrollPane" name="jScrollPane2">
+                  <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
+                  <SubComponents>
+                    <Component class="javax.swing.JTable" name="jTable2">
+                      <Properties>
+                        <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                          <Table columnCount="6" rowCount="4">
+                            <Column editable="false" title="Quiz Title" type="java.lang.String" />
+                            <Column editable="false" title="Subject" type="java.lang.String" />
+                            <Column editable="false" title="Total Questions" type="java.lang.Integer" />
+                            <Column editable="false" title="Correct Answers" type="java.lang.Integer" />
+                            <Column editable="false" title="Wrong Answers" type="java.lang.Integer" />
+                            <Column editable="false" title="Total Score" type="java.lang.String" />
+                            <Row>
+                              <Cell value="Math Quiz 1" />
+                              <Cell value="Mathematics" />
+                              <Cell value="5" />
+                              <Cell value="4" />
+                              <Cell value="1" />
+                              <Cell value="4 / 5 (80%)" />
+                            </Row>
+                            <Row>
+                              <Cell value="Science Quiz" />
+                              <Cell value="Science" />
+                              <Cell value="5" />
+                              <Cell value="5" />
+                              <Cell value="0" />
+                              <Cell value="5 / 5 (100%)" />
+                            </Row>
+                            <Row>
+                              <Cell value="English Quiz" />
+                              <Cell value="English" />
+                              <Cell value="5" />
+                              <Cell value="3" />
+                              <Cell value="2" />
+                              <Cell value="3 / 5 (60%)" />
+                            </Row>
+                            <Row>
+                              <Cell value="MAPEH Quiz" />
+                              <Cell value="MAPEH" />
+                              <Cell value="5" />
+                              <Cell value="4" />
+                              <Cell value="1" />
+                              <Cell value="4 / 5 (80%)" />
+                            </Row>
+                          </Table>
+                        </Property>
+                        <Property name="rowHeight" type="int" value="34" />
+                        <Property name="showHorizontalLines" type="boolean" value="true" />
+                        <Property name="showVerticalLines" type="boolean" value="true" />
+                        <Property name="fillsViewportHeight" type="boolean" value="true" />
+                        <Property name="gridColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="dc" green="d2" red="cd" type="rgb" />
+                        </Property>
+                      </Properties>
+                    </Component>
+                  </SubComponents>
+                </Container>
               </SubComponents>
             </Container>
           </SubComponents>
