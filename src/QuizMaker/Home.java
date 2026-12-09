@@ -1,4 +1,5 @@
 package QuizMaker;
+
 import java.io.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -9,17 +10,7 @@ import javax.swing.JOptionPane;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.FlowLayout;
-import javax.swing.JButton;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.AbstractCellEditor;
-import javax.swing.JTable;
-import javax.swing.table.TableCellRenderer;
-import javax.swing.table.TableCellEditor;
-import javax.swing.table.DefaultTableModel;
+
 
 public class Home extends javax.swing.JFrame {
     
@@ -27,6 +18,8 @@ public class Home extends javax.swing.JFrame {
     
     private ArrayList<Quiz> quizzes = new ArrayList<Quiz>();
     private ArrayList<Question> draftQuestions = new ArrayList<Question>();
+    // Mark Angelo - Added the Total Scores feature.
+    private ArrayList<Object[]> scoreHistory = new ArrayList<Object[]>();
     private ButtonGroup correctGroup = new ButtonGroup();
     private ButtonGroup takeGroup = new ButtonGroup();
 
@@ -36,106 +29,10 @@ public class Home extends javax.swing.JFrame {
     private int[] answers;         // answers[i] = choice picked for question i, -1 = none yet
     private static final String FILE_NAME = "quizzes.txt";
 
-    private void refreshManageTable() {
-
-    DefaultTableModel model =
-            (DefaultTableModel) jTable1.getModel();
-
-    model.setRowCount(0);
-
-    for (int i = 0; i < quizzes.size(); i++) {
-
-        Quiz quiz = quizzes.get(i);
-
-        model.addRow(new Object[]{
-            i + 1,
-            quiz.getTitle(),
-            quiz.getSubject(),
-            quiz.getNumberOfQuestions(),
-            "",
-            ""
-        });
-    }
-}  
-    
-    class ActionCell extends AbstractCellEditor 
-        implements TableCellRenderer, TableCellEditor {
-
-    JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 2));
-
-    JButton editButton = new JButton("Edit");
-    JButton deleteButton = new JButton("Delete");
-
-    int selectedRow;
-
-    public ActionCell() {
-
-        editButton.setBackground(new Color(52, 120, 220));
-        editButton.setForeground(Color.WHITE);
-        editButton.setOpaque(true);
-
-        deleteButton.setBackground(new Color(230, 70, 80));
-        deleteButton.setForeground(Color.WHITE);
-        deleteButton.setOpaque(true);
-
-        panel.add(editButton);
-        panel.add(deleteButton);
-
-        editButton.addActionListener(e -> {
-            int row = selectedRow;
-            fireEditingStopped();
-            editQuiz(row);
-        });
-
-        deleteButton.addActionListener(e -> {
-            int row = selectedRow;
-            fireEditingStopped();
-            deleteQuiz(row);
-        });
-    }
-
-    @Override
-    public Component getTableCellRendererComponent(
-            JTable table, Object value,
-            boolean isSelected, boolean hasFocus,
-            int row, int column) {
-
-        return panel;
-    }
-
-    @Override
-    public Component getTableCellEditorComponent(
-            JTable table, Object value,
-            boolean isSelected, int row, int column) {
-
-        selectedRow = table.convertRowIndexToModel(row);
-        return panel;
-    }
-
-    @Override
-    public Object getCellEditorValue() {
-        return "";
-    }
-}
        
     public Home() {
         initComponents();
-           
-         ActionCell actionCell = new ActionCell();
-
-         jTable1.getColumnModel().getColumn(5)
-                  .setCellRenderer(actionCell);
-
-         jTable1.getColumnModel().getColumn(5)
-                  .setCellEditor(actionCell);
-         
-         jTable1.setRowHeight(45);
-         
-         numberofquestionsjSpinner1.setModel(
-             new SpinnerNumberModel(1, 1, 100, 1)
-         
-         );
-      
+        
         numberofquestionsjSpinner1.setModel(new SpinnerNumberModel(1, 1, 100, 1));
         numberofquestionsjSpinner1.addChangeListener(new ChangeListener() {
             public void stateChanged(ChangeEvent e) {
@@ -182,8 +79,15 @@ public class Home extends javax.swing.JFrame {
         setTakeButtonsEnabled(false);
         loadQuizzesFromFile();
         refreshQuizList();
-          
+        updateHomeDashboard();
+        refreshScoreTable(); // Mark Angelo - Initialize the Total Scores table.
+        
+        
     }
+    
+    
+    
+    
        
     //  CREATE QUIZ
     private void addQuestion() {
@@ -267,6 +171,7 @@ public class Home extends javax.swing.JFrame {
 
         clearCreateForm();
         refreshQuizList();
+        updateHomeDashboard();
     }
 
     private void clearCreateForm() {
@@ -314,13 +219,45 @@ public class Home extends javax.swing.JFrame {
         quizPickerCombo.setModel(new DefaultComboBoxModel<String>(titles));
     }
        
+    // Mark Angelo - Update the dashboard statistics for the Total Scores feature.
+    private void updateHomeDashboard() {
+        int totalQuestions = 0;
+        for (Quiz quiz : quizzes) {
+            totalQuestions += quiz.getNumberOfQuestions();
+        }
+
+        jLabel13.setText(String.valueOf(quizzes.size())); // Created Quizzes
+        jLabel15.setText(String.valueOf(totalQuestions)); // Questions
+        jLabel14.setText(String.valueOf(scoreHistory.size())); // Mark Angelo - Display total quiz attempts.
+
+        if (scoreHistory.isEmpty()) {
+            jLabel16.setText("0");
+        } else {
+            Object[] latest = scoreHistory.get(scoreHistory.size() - 1); // Mark Angelo - Get the latest quiz score.
+            int latestCorrect = (Integer) latest[3];
+            int latestTotal = (Integer) latest[2];
+            jLabel16.setText((latestCorrect * 100 / latestTotal) + "%"); // Mark Angelo - Display the latest score percentage.
+        }
+    }
+
+    // Mark Angelo - Refresh the View Score table using completed quiz attempts.
+    private void refreshScoreTable() {
+        // Mark Angelo - Get the table model for the Total Scores page.
+        javax.swing.table.DefaultTableModel model =
+                (javax.swing.table.DefaultTableModel) jTable2.getModel();
+        model.setRowCount(0); // Mark Angelo - Clear old score rows before updating.
+
+        for (Object[] score : scoreHistory) { // Mark Angelo - Add each completed quiz attempt.
+            model.addRow(score);
+        }
+    }
+
     //  TAKE QUIZ
     private void startQuiz() {
         if (quizzes.size() == 0) {
             warn("There are no quizzes yet. Create one first.");
             return;
- }
-             
+        }
         int index = quizPickerCombo.getSelectedIndex();
         if (index < 0) {
             index = 0;
@@ -415,6 +352,14 @@ public class Home extends javax.swing.JFrame {
         int wrong = total - correct;
         int percent = (correct * 100) / total;
 
+        // Mark Angelo - Record the completed attempt for the View Score page.
+        scoreHistory.add(new Object[] { // Mark Angelo - Save this quiz attempt and its total score.
+            currentQuiz.getTitle(), currentQuiz.getSubject(), total,
+            correct, wrong, correct + "/" + total + " (" + percent + "%)"
+        });
+        refreshScoreTable(); // Mark Angelo - Update the Total Scores table after the quiz.
+        updateHomeDashboard(); // Mark Angelo - Update the dashboard score statistics.
+
         jLabel40.setText(currentQuiz.getTitle());
         numberofquestionsjLabel41.setText("" + total);
         numbercorrectanswerjLabel42.setText("" + correct);
@@ -443,94 +388,6 @@ public class Home extends javax.swing.JFrame {
     private void warn(String message) {
         JOptionPane.showMessageDialog(this, message, "Please check", JOptionPane.WARNING_MESSAGE);
     }
-    
-    private void editQuiz(int row) {
-
-    if (row < 0 || row >= quizzes.size()) {
-        warn("Quiz not found.");
-        return;
-    }
-
-    Quiz oldQuiz = quizzes.get(row);
-
-    JTextField titleField = new JTextField(oldQuiz.getTitle());
-    JTextField subjectField = new JTextField(oldQuiz.getSubject());
-
-    Object[] fields = {
-        "Quiz Title:", titleField,
-        "Subject:", subjectField
-    };
-
-    int result = JOptionPane.showConfirmDialog(
-        this,
-        fields,
-        "Edit Quiz",
-        JOptionPane.OK_CANCEL_OPTION
-    );
-
-    if (result == JOptionPane.OK_OPTION) {
-
-        String newTitle = titleField.getText().trim();
-        String newSubject = subjectField.getText().trim();
-
-        if (newTitle.isEmpty() || newSubject.isEmpty()) {
-            warn("Please fill in all fields.");
-            return;
-        }
-
-        for (int i = 0; i < quizzes.size(); i++) {
-            if (i != row && quizzes.get(i).getTitle()
-                    .equalsIgnoreCase(newTitle)) {
-                warn("A quiz with this title already exists.");
-                return;
-            }
-        }
-
-        Quiz updatedQuiz = new Quiz(newTitle, newSubject);
-
-        for (int i = 0; i < oldQuiz.getNumberOfQuestions(); i++) {
-            updatedQuiz.addQuestion(oldQuiz.getQuestion(i));
-        }
-
-        quizzes.set(row, updatedQuiz);
-
-        saveQuizzesToFile();
-        refreshQuizList();
-        refreshManageTable();
-
-        JOptionPane.showMessageDialog(
-            this, "Quiz updated successfully!"
-        );
-    }
-}
-
-private void deleteQuiz(int row) {
-
-    if (row < 0 || row >= quizzes.size()) {
-        warn("Quiz not found.");
-        return;
-    }
-
-    int confirm = JOptionPane.showConfirmDialog(
-        this,
-        "Are you sure you want to delete this quiz?",
-        "Delete Quiz",
-        JOptionPane.YES_NO_OPTION
-    );
-
-    if (confirm == JOptionPane.YES_OPTION) {
-
-        quizzes.remove(row);
-
-        saveQuizzesToFile();
-        refreshQuizList();
-        refreshManageTable();
-
-        JOptionPane.showMessageDialog(
-            this, "Quiz deleted successfully!"
-        );
-    }
-}
         //  FILE HANDLING
     private void saveQuizzesToFile() {
         try (PrintWriter out = new PrintWriter(new FileWriter(FILE_NAME))) {
@@ -584,6 +441,8 @@ private void deleteQuiz(int row) {
         }
     }
     
+    
+        
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -677,8 +536,6 @@ private void deleteQuiz(int row) {
         jPanel10 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
         jLabel47 = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
         jPanel22 = new javax.swing.JPanel();
         jPanel19 = new javax.swing.JPanel();
         jLabel49 = new javax.swing.JLabel();
@@ -701,22 +558,27 @@ private void deleteQuiz(int row) {
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Quiz Maker Sytem");
         jPanel4.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(27, 17, -1, 41));
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Create ");
         jPanel4.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(33, 64, 50, -1));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("Manage");
         jPanel4.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 64, -1, -1));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
         jLabel5.setText("Take");
         jPanel4.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(147, 64, 39, -1));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
         jLabel6.setText("View");
         jPanel4.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(192, 64, 51, -1));
 
@@ -725,9 +587,11 @@ private void deleteQuiz(int row) {
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
         jLabel9.setText("Created Quizzes");
 
         jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 40)); // NOI18N
+        jLabel13.setForeground(new java.awt.Color(0, 0, 0));
         jLabel13.setText("0");
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
@@ -754,9 +618,11 @@ private void deleteQuiz(int row) {
         jPanel9.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(0, 0, 0));
         jLabel10.setText("Attempts");
 
         jLabel14.setFont(new java.awt.Font("Segoe UI", 1, 40)); // NOI18N
+        jLabel14.setForeground(new java.awt.Color(0, 0, 0));
         jLabel14.setText("0");
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
@@ -783,9 +649,11 @@ private void deleteQuiz(int row) {
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel12.setForeground(new java.awt.Color(0, 0, 0));
         jLabel12.setText("Latest Score");
 
         jLabel16.setFont(new java.awt.Font("Segoe UI", 1, 40)); // NOI18N
+        jLabel16.setForeground(new java.awt.Color(0, 0, 0));
         jLabel16.setText("0");
 
         javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
@@ -812,17 +680,21 @@ private void deleteQuiz(int row) {
         );
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(0, 0, 0));
         jLabel7.setText("Welcome!");
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Easily create and manage quizzes.");
 
         jPanel7.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
         jLabel11.setText("Questions");
 
         jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 40)); // NOI18N
+        jLabel15.setForeground(new java.awt.Color(0, 0, 0));
         jLabel15.setText("0");
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
@@ -850,7 +722,9 @@ private void deleteQuiz(int row) {
         );
 
         jButton5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton5.setForeground(new java.awt.Color(0, 0, 0));
         jButton5.setText("Create a Quiz");
+        jButton5.addActionListener(e -> jTabbedPane2.setSelectedIndex(1));
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -899,17 +773,23 @@ private void deleteQuiz(int row) {
         jPanel1.setBackground(new java.awt.Color(204, 204, 204));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        quiztitlejTextField2.setBackground(new java.awt.Color(255, 255, 255));
         quiztitlejTextField2.addActionListener(this::quiztitlejTextField2ActionPerformed);
 
         quiztitlejLabel19.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        quiztitlejLabel19.setForeground(new java.awt.Color(0, 0, 0));
         quiztitlejLabel19.setText("Quiz Title");
 
         subjectjLabel20.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        subjectjLabel20.setForeground(new java.awt.Color(0, 0, 0));
         subjectjLabel20.setText("Subject");
 
         numberofquestionsjLabel21.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        numberofquestionsjLabel21.setForeground(new java.awt.Color(0, 0, 0));
         numberofquestionsjLabel21.setText("Number of Questions");
 
+        subjectjTextField4.setBackground(new java.awt.Color(255, 255, 255));
+        subjectjTextField4.setForeground(new java.awt.Color(0, 0, 0));
         subjectjTextField4.addActionListener(this::subjectjTextField4ActionPerformed);
 
         javax.swing.GroupLayout jPanel12Layout = new javax.swing.GroupLayout(jPanel12);
@@ -950,12 +830,14 @@ private void deleteQuiz(int row) {
         jPanel1.add(jPanel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 70, -1, -1));
 
         jLabel18.setFont(new java.awt.Font("Segoe UI", 3, 30)); // NOI18N
+        jLabel18.setForeground(new java.awt.Color(0, 0, 0));
         jLabel18.setText("Create Quiz");
         jPanel1.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 170, 34));
 
         jPanel13.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        jLabel22.setForeground(new java.awt.Color(0, 0, 0));
         jLabel22.setText("Add Question");
 
         javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
@@ -978,39 +860,56 @@ private void deleteQuiz(int row) {
         jPanel1.add(jPanel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 280, 1178, -1));
 
         question1LBL.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        question1LBL.setForeground(new java.awt.Color(0, 0, 0));
         question1LBL.setText("Question 1: ");
 
+        questionjTextField3.setBackground(new java.awt.Color(255, 255, 255));
         questionjTextField3.addActionListener(this::questionjTextField3ActionPerformed);
 
         ARadioButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        ARadioButton1.setForeground(new java.awt.Color(0, 0, 0));
         ARadioButton1.setText("A");
         ARadioButton1.addActionListener(this::ARadioButton1ActionPerformed);
 
         BjRadioButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        BjRadioButton2.setForeground(new java.awt.Color(0, 0, 0));
         BjRadioButton2.setSelected(true);
         BjRadioButton2.setText("B");
         BjRadioButton2.addActionListener(this::BjRadioButton2ActionPerformed);
 
         CRadioButton3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        CRadioButton3.setForeground(new java.awt.Color(0, 0, 0));
         CRadioButton3.setText("C");
         CRadioButton3.addActionListener(this::CRadioButton3ActionPerformed);
 
         DjRadioButton4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        DjRadioButton4.setForeground(new java.awt.Color(0, 0, 0));
         DjRadioButton4.setText("D");
         DjRadioButton4.addActionListener(this::DjRadioButton4ActionPerformed);
 
+        choicejTextField6.setBackground(new java.awt.Color(255, 255, 255));
+
+        choicejTextField7.setBackground(new java.awt.Color(255, 255, 255));
+        choicejTextField7.setForeground(new java.awt.Color(0, 0, 0));
+
+        choicejTextField8.setBackground(new java.awt.Color(255, 255, 255));
+        choicejTextField8.setForeground(new java.awt.Color(0, 0, 0));
         choicejTextField8.addActionListener(this::choicejTextField8ActionPerformed);
 
         correctanswerLBL.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        correctanswerLBL.setForeground(new java.awt.Color(0, 0, 0));
         correctanswerLBL.setText("Correct Answer:");
 
+        correctanswertxtField.setBackground(new java.awt.Color(255, 255, 255));
         correctanswertxtField.addActionListener(this::correctanswertxtFieldActionPerformed);
 
         addquestion1BTN.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        addquestion1BTN.setForeground(new java.awt.Color(0, 0, 0));
         addquestion1BTN.setText("Add Question");
         addquestion1BTN.addActionListener(this::addquestion1BTNActionPerformed);
 
         savequiz1BTN.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        savequiz1BTN.setForeground(new java.awt.Color(0, 0, 0));
         savequiz1BTN.setText("Save Quiz");
         savequiz1BTN.addActionListener(this::savequiz1BTNActionPerformed);
 
@@ -1103,6 +1002,7 @@ private void deleteQuiz(int row) {
         jPanel1.add(jPanel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 340, 1178, 330));
 
         jLabel25.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        jLabel25.setForeground(new java.awt.Color(0, 0, 0));
         jLabel25.setText("Fill in the details below to create your quiz.");
         jPanel1.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 40, 250, 20));
 
@@ -1112,10 +1012,12 @@ private void deleteQuiz(int row) {
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel26.setFont(new java.awt.Font("Segoe UI", 3, 30)); // NOI18N
+        jLabel26.setForeground(new java.awt.Color(0, 0, 0));
         jLabel26.setText("Take quiz");
         jPanel5.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(33, 16, 141, -1));
 
         jLabel27.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        jLabel27.setForeground(new java.awt.Color(0, 0, 0));
         jLabel27.setText("Answer the question and click next.");
         jPanel5.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, -1, -1));
 
@@ -1174,31 +1076,41 @@ private void deleteQuiz(int row) {
         jPanel5.add(jPanel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(33, 85, 1267, 287));
 
         scoreresultsjLabel34.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        scoreresultsjLabel34.setForeground(new java.awt.Color(0, 0, 0));
         scoreresultsjLabel34.setText("Score Results");
 
+        jLabel35.setForeground(new java.awt.Color(0, 0, 0));
         jLabel35.setText("Your results are ready");
 
         jPanel18.setBackground(new java.awt.Color(255, 255, 255));
 
         quizresultjLabel36.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        quizresultjLabel36.setForeground(new java.awt.Color(0, 0, 0));
         quizresultjLabel36.setText("Quiz Title");
 
         questionresultjLabel37.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        questionresultjLabel37.setForeground(new java.awt.Color(0, 0, 0));
         questionresultjLabel37.setText("Total Questions");
 
         correctanswerresultjLabel38.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        correctanswerresultjLabel38.setForeground(new java.awt.Color(0, 0, 0));
         correctanswerresultjLabel38.setText("Correct Answers");
 
         wronganwswerresultjLabel39.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        wronganwswerresultjLabel39.setForeground(new java.awt.Color(0, 0, 0));
         wronganwswerresultjLabel39.setText("Wrong Answers");
 
         jLabel40.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel40.setForeground(new java.awt.Color(0, 0, 0));
         jLabel40.setText("Math Quiz ");
 
+        numberofquestionsjLabel41.setForeground(new java.awt.Color(0, 0, 0));
         numberofquestionsjLabel41.setText("5");
 
+        numbercorrectanswerjLabel42.setForeground(new java.awt.Color(0, 0, 0));
         numbercorrectanswerjLabel42.setText("4");
 
+        numberwronganswersjLabel43.setForeground(new java.awt.Color(0, 0, 0));
         numberwronganswersjLabel43.setText("1");
 
         javax.swing.GroupLayout jPanel18Layout = new javax.swing.GroupLayout(jPanel18);
@@ -1248,9 +1160,11 @@ private void deleteQuiz(int row) {
         jPanel17.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel44.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel44.setForeground(new java.awt.Color(0, 0, 0));
         jLabel44.setText("Your Score");
 
         scoreresultsjLabel45.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        scoreresultsjLabel45.setForeground(new java.awt.Color(0, 0, 0));
         scoreresultsjLabel45.setText("4/5");
 
         scorepercentresultjLabel46.setBackground(new java.awt.Color(255, 255, 255));
@@ -1287,6 +1201,7 @@ private void deleteQuiz(int row) {
         );
 
         backhomejButton12.setBackground(new java.awt.Color(102, 0, 255));
+        backhomejButton12.setForeground(new java.awt.Color(0, 0, 0));
         backhomejButton12.setText("Back to home");
         backhomejButton12.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         backhomejButton12.setBorderPainted(false);
@@ -1344,42 +1259,21 @@ private void deleteQuiz(int row) {
         jLabel47.setForeground(new java.awt.Color(35, 35, 70));
         jLabel47.setText("Manage Quiz");
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {"1", "Great Books Quiz", "Great Books", "               5", "       2026-11-01", null},
-                {"2", "Network Technology Quiz", "Network Technology", "               5", "       2026-11-02", null},
-                {"3", "Platform Technology Quiz", "Platform Technology", "               5", "       2026-11-03", null},
-                {"4", "Principle of Communication Quiz", "Principle of Communication", "               5", "       2026-11-04", null}
-            },
-            new String [] {
-                "No.", "Quiz Ttile", "Subject", "No. of Questions", "Date Created", "Action"
-            }
-        ));
-        jTable1.setGridColor(new java.awt.Color(0, 0, 0));
-        jScrollPane1.setViewportView(jTable1);
-
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);
         jPanel8Layout.setHorizontalGroup(
             jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel8Layout.createSequentialGroup()
-                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel8Layout.createSequentialGroup()
-                        .addGap(40, 40, 40)
-                        .addComponent(jLabel47))
-                    .addGroup(jPanel8Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1095, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(176, Short.MAX_VALUE))
+                .addGap(40, 40, 40)
+                .addComponent(jLabel47)
+                .addContainerGap(1052, Short.MAX_VALUE))
         );
         jPanel8Layout.setVerticalGroup(
             jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel8Layout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addComponent(jLabel47)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 442, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(246, Short.MAX_VALUE))
+                .addContainerGap(694, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
@@ -1400,9 +1294,10 @@ private void deleteQuiz(int row) {
         jPanel19.setBackground(new java.awt.Color(245, 246, 250));
 
         jLabel49.setFont(new java.awt.Font("Segoe UI", 3, 30)); // NOI18N
-        jLabel49.setText("View Score");
+        jLabel49.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel49.setText("View Score"); // Mark Angelo - Add the Total Scores page heading.
 
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+        jTable2.setModel(new javax.swing.table.DefaultTableModel( // Mark Angelo - Create the Total Scores table.
             new Object [][] {
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
@@ -1410,7 +1305,7 @@ private void deleteQuiz(int row) {
                 {null, null, null, null, null, null}
             },
             new String [] {
-                "Quiz Title", "Subject", "Total Questions", "Correct Answers", "Wrong Answers", "Total Score"
+                "Quiz Title", "Subject", "Total Questions", "Correct Answers", "Wrong Answers", "Total Score" // Mark Angelo - Add the Total Score column.
             }
         ) {
             Class[] types = new Class [] {
@@ -1469,7 +1364,7 @@ private void deleteQuiz(int row) {
             .addComponent(jPanel19, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
-        jTabbedPane2.addTab("View score", jPanel22);
+        jTabbedPane2.addTab("View score", jPanel22); // Mark Angelo - Add the Total Scores page to the tabs.
 
         getContentPane().add(jTabbedPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 0, 1350, 790));
 
@@ -1497,10 +1392,15 @@ private void deleteQuiz(int row) {
         jButton4.addActionListener(this::jButton4ActionPerformed);
         jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 240, 140, 60));
 
-        jButton6.setText("View Score");
+        jButton6.setText("View Score"); // Mark Angelo - Add navigation to the Total Scores page.
+        jButton6.addActionListener(e -> { // Mark Angelo - Open and refresh the Total Scores page.
+            refreshScoreTable();
+            jTabbedPane2.setSelectedIndex(4);
+        });
         jPanel2.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 380, 140, 60));
 
         jButton7.setText("Manage Quizzes");
+        jButton7.addActionListener(e -> jTabbedPane2.setSelectedIndex(3));
         jPanel2.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, 140, 60));
 
         jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 25)); // NOI18N
@@ -1522,6 +1422,7 @@ private void deleteQuiz(int row) {
     }//GEN-LAST:event_CreateQuizBTNActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        updateHomeDashboard();
         jTabbedPane2.setSelectedIndex(0);
     }//GEN-LAST:event_jButton1ActionPerformed
 
@@ -1685,10 +1586,8 @@ private void deleteQuiz(int row) {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTabbedPane jTabbedPane2;
-    private javax.swing.JTable jTable1;
     private javax.swing.JTable jTable2;
     private javax.swing.JButton next1BTN;
     private javax.swing.JLabel numbercorrectanswerjLabel42;
