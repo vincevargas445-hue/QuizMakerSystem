@@ -550,6 +550,7 @@ public class Home extends javax.swing.JFrame {
         jLabel49 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable2 = new javax.swing.JTable();
+        jLabel19 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
@@ -559,48 +560,51 @@ public class Home extends javax.swing.JFrame {
         jButton6 = new javax.swing.JButton();
         jButton7 = new javax.swing.JButton();
         jLabel17 = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel4.setBackground(new java.awt.Color(204, 204, 204));
+        jPanel4.setBackground(new java.awt.Color(236, 240, 246));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel1.setForeground(new java.awt.Color(38, 54, 105));
         jLabel1.setText("Quiz Maker Sytem");
         jPanel4.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(27, 17, -1, 41));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 3, 14)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(38, 54, 105));
         jLabel3.setText("Create ");
         jPanel4.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(33, 64, 50, -1));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 3, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(38, 54, 105));
         jLabel4.setText("Manage");
-        jPanel4.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 64, -1, -1));
+        jPanel4.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 64, 60, -1));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 3, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(38, 54, 105));
         jLabel5.setText("Take");
         jPanel4.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(147, 64, 39, -1));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 3, 14)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(38, 54, 105));
         jLabel6.setText("View");
         jPanel4.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(192, 64, 51, -1));
 
-        jPanel3.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel3.setBackground(new java.awt.Color(232, 236, 242));
+        jPanel3.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel6.setBackground(new java.awt.Color(248, 250, 252));
+        jPanel6.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(38, 54, 105));
         jLabel9.setText("Created Quizzes");
 
         jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 40)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel13.setForeground(new java.awt.Color(38, 54, 105));
         jLabel13.setText("0");
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
@@ -608,30 +612,34 @@ public class Home extends javax.swing.JFrame {
         jPanel6Layout.setHorizontalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel6Layout.createSequentialGroup()
-                .addGap(33, 33, 33)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel9))
-                .addContainerGap(329, Short.MAX_VALUE))
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addGap(33, 33, 33)
+                        .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addGap(24, 24, 24)
+                        .addComponent(jLabel9)))
+                .addContainerGap(323, Short.MAX_VALUE))
         );
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel6Layout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(12, 12, 12)
                 .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel13)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(83, Short.MAX_VALUE))
         );
 
-        jPanel9.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel9.setBackground(new java.awt.Color(248, 250, 252));
+        jPanel9.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(38, 54, 105));
         jLabel10.setText("Attempts");
 
         jLabel14.setFont(new java.awt.Font("Segoe UI", 1, 40)); // NOI18N
-        jLabel14.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel14.setForeground(new java.awt.Color(38, 54, 105));
         jLabel14.setText("0");
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
@@ -641,8 +649,8 @@ public class Home extends javax.swing.JFrame {
             .addGroup(jPanel9Layout.createSequentialGroup()
                 .addGap(26, 26, 26)
                 .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel10)
-                    .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel10))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel9Layout.setVerticalGroup(
@@ -655,14 +663,15 @@ public class Home extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel11.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel11.setBackground(new java.awt.Color(248, 250, 252));
+        jPanel11.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel12.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        jLabel12.setForeground(new java.awt.Color(38, 54, 105));
         jLabel12.setText("Latest Score");
 
         jLabel16.setFont(new java.awt.Font("Segoe UI", 1, 40)); // NOI18N
-        jLabel16.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel16.setForeground(new java.awt.Color(38, 54, 105));
         jLabel16.setText("0");
 
         javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
@@ -672,7 +681,7 @@ public class Home extends javax.swing.JFrame {
             .addGroup(jPanel11Layout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel12, javax.swing.GroupLayout.DEFAULT_SIZE, 372, Short.MAX_VALUE)
+                    .addComponent(jLabel12, javax.swing.GroupLayout.DEFAULT_SIZE, 368, Short.MAX_VALUE)
                     .addGroup(jPanel11Layout.createSequentialGroup()
                         .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
@@ -685,25 +694,26 @@ public class Home extends javax.swing.JFrame {
                 .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(100, Short.MAX_VALUE))
+                .addContainerGap(98, Short.MAX_VALUE))
         );
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel7.setForeground(new java.awt.Color(38, 54, 105));
         jLabel7.setText("Welcome!");
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel8.setForeground(new java.awt.Color(38, 54, 105));
         jLabel8.setText("Easily create and manage quizzes.");
 
-        jPanel7.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel7.setBackground(new java.awt.Color(248, 250, 252));
+        jPanel7.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        jLabel11.setForeground(new java.awt.Color(38, 54, 105));
         jLabel11.setText("Questions");
 
         jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 40)); // NOI18N
-        jLabel15.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel15.setForeground(new java.awt.Color(38, 54, 105));
         jLabel15.setText("0");
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
@@ -711,14 +721,11 @@ public class Home extends javax.swing.JFrame {
         jPanel7Layout.setHorizontalGroup(
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel7Layout.createSequentialGroup()
-                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addGap(16, 16, 16)
-                        .addComponent(jLabel11))
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addGap(25, 25, 25)
-                        .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(291, Short.MAX_VALUE))
+                .addGap(16, 16, 16)
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel7Layout.setVerticalGroup(
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -727,11 +734,12 @@ public class Home extends javax.swing.JFrame {
                 .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel15)
-                .addContainerGap(85, Short.MAX_VALUE))
+                .addContainerGap(83, Short.MAX_VALUE))
         );
 
+        jButton5.setBackground(new java.awt.Color(38, 54, 105));
         jButton5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton5.setForeground(new java.awt.Color(0, 0, 0));
+        jButton5.setForeground(new java.awt.Color(255, 255, 255));
         jButton5.setText("Create a Quiz");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -752,7 +760,7 @@ public class Home extends javax.swing.JFrame {
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jPanel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                .addContainerGap(91, Short.MAX_VALUE))
+                .addContainerGap(83, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -771,29 +779,32 @@ public class Home extends javax.swing.JFrame {
                     .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(37, Short.MAX_VALUE))
+                .addContainerGap(33, Short.MAX_VALUE))
         );
 
-        jPanel4.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(75, 102, -1, -1));
+        jPanel4.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 100, -1, -1));
 
         jTabbedPane2.addTab("Home", jPanel4);
 
-        jPanel1.setBackground(new java.awt.Color(204, 204, 204));
+        jPanel1.setBackground(new java.awt.Color(236, 240, 246));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jPanel12.setBackground(new java.awt.Color(248, 250, 252));
+        jPanel12.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
         quiztitlejTextField2.setBackground(new java.awt.Color(255, 255, 255));
         quiztitlejTextField2.addActionListener(this::quiztitlejTextField2ActionPerformed);
 
-        quiztitlejLabel19.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        quiztitlejLabel19.setForeground(new java.awt.Color(0, 0, 0));
+        quiztitlejLabel19.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        quiztitlejLabel19.setForeground(new java.awt.Color(38, 54, 105));
         quiztitlejLabel19.setText("Quiz Title");
 
-        subjectjLabel20.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        subjectjLabel20.setForeground(new java.awt.Color(0, 0, 0));
+        subjectjLabel20.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        subjectjLabel20.setForeground(new java.awt.Color(38, 54, 105));
         subjectjLabel20.setText("Subject");
 
-        numberofquestionsjLabel21.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        numberofquestionsjLabel21.setForeground(new java.awt.Color(0, 0, 0));
+        numberofquestionsjLabel21.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        numberofquestionsjLabel21.setForeground(new java.awt.Color(38, 54, 105));
         numberofquestionsjLabel21.setText("Number of Questions");
 
         subjectjTextField4.setBackground(new java.awt.Color(255, 255, 255));
@@ -805,16 +816,20 @@ public class Home extends javax.swing.JFrame {
         jPanel12Layout.setHorizontalGroup(
             jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel12Layout.createSequentialGroup()
-                .addGap(26, 26, 26)
-                .addGroup(jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(subjectjLabel20, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(numberofquestionsjLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(quiztitlejLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(subjectjTextField4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 1002, Short.MAX_VALUE)
-                    .addComponent(quiztitlejTextField2, javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(numberofquestionsjSpinner1))
+                .addGap(23, 23, 23)
+                .addGroup(jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel12Layout.createSequentialGroup()
+                        .addGroup(jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(quiztitlejLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(subjectjLabel20, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(53, 53, 53)
+                        .addGroup(jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(subjectjTextField4)
+                            .addComponent(quiztitlejTextField2)))
+                    .addGroup(jPanel12Layout.createSequentialGroup()
+                        .addComponent(numberofquestionsjLabel21)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(numberofquestionsjSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, 988, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(15, 15, 15))
         );
         jPanel12Layout.setVerticalGroup(
@@ -835,17 +850,18 @@ public class Home extends javax.swing.JFrame {
                 .addContainerGap(47, Short.MAX_VALUE))
         );
 
-        jPanel1.add(jPanel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 70, -1, -1));
+        jPanel1.add(jPanel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 90, 1180, -1));
 
-        jLabel18.setFont(new java.awt.Font("Segoe UI", 3, 30)); // NOI18N
-        jLabel18.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel18.setFont(new java.awt.Font("Segoe UI", 3, 33)); // NOI18N
+        jLabel18.setForeground(new java.awt.Color(38, 54, 105));
         jLabel18.setText("Create Quiz");
-        jPanel1.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 170, 34));
+        jPanel1.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 240, 34));
 
-        jPanel13.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
+        jPanel13.setBackground(new java.awt.Color(248, 250, 252));
+        jPanel13.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jLabel22.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel22.setForeground(new java.awt.Color(38, 54, 105));
         jLabel22.setText("Add Question");
 
         javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
@@ -853,9 +869,9 @@ public class Home extends javax.swing.JFrame {
         jPanel13Layout.setHorizontalGroup(
             jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel13Layout.createSequentialGroup()
-                .addGap(26, 26, 26)
-                .addComponent(jLabel22)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(22, 22, 22)
+                .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(1023, Short.MAX_VALUE))
         );
         jPanel13Layout.setVerticalGroup(
             jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -865,22 +881,25 @@ public class Home extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel1.add(jPanel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 280, 1178, -1));
+        jPanel1.add(jPanel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 300, 1178, 50));
 
-        question1LBL.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
-        question1LBL.setForeground(new java.awt.Color(0, 0, 0));
+        jPanel14.setBackground(new java.awt.Color(248, 250, 252));
+        jPanel14.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        question1LBL.setFont(new java.awt.Font("Segoe UI", 1, 17)); // NOI18N
+        question1LBL.setForeground(new java.awt.Color(38, 54, 105));
         question1LBL.setText("Question 1: ");
 
         questionjTextField3.setBackground(new java.awt.Color(255, 255, 255));
         questionjTextField3.addActionListener(this::questionjTextField3ActionPerformed);
 
         ARadioButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        ARadioButton1.setForeground(new java.awt.Color(0, 0, 0));
+        ARadioButton1.setForeground(new java.awt.Color(38, 54, 105));
         ARadioButton1.setText("A");
         ARadioButton1.addActionListener(this::ARadioButton1ActionPerformed);
 
         BjRadioButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        BjRadioButton2.setForeground(new java.awt.Color(0, 0, 0));
+        BjRadioButton2.setForeground(new java.awt.Color(38, 54, 105));
         BjRadioButton2.setSelected(true);
         BjRadioButton2.setText("B");
         BjRadioButton2.addActionListener(this::BjRadioButton2ActionPerformed);
@@ -904,20 +923,22 @@ public class Home extends javax.swing.JFrame {
         choicejTextField8.setForeground(new java.awt.Color(0, 0, 0));
         choicejTextField8.addActionListener(this::choicejTextField8ActionPerformed);
 
-        correctanswerLBL.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        correctanswerLBL.setForeground(new java.awt.Color(0, 0, 0));
+        correctanswerLBL.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        correctanswerLBL.setForeground(new java.awt.Color(38, 54, 105));
         correctanswerLBL.setText("Correct Answer:");
 
         correctanswertxtField.setBackground(new java.awt.Color(255, 255, 255));
         correctanswertxtField.addActionListener(this::correctanswertxtFieldActionPerformed);
 
+        addquestion1BTN.setBackground(new java.awt.Color(38, 54, 105));
         addquestion1BTN.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        addquestion1BTN.setForeground(new java.awt.Color(0, 0, 0));
+        addquestion1BTN.setForeground(new java.awt.Color(255, 255, 255));
         addquestion1BTN.setText("Add Question");
         addquestion1BTN.addActionListener(this::addquestion1BTNActionPerformed);
 
+        savequiz1BTN.setBackground(new java.awt.Color(38, 54, 105));
         savequiz1BTN.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        savequiz1BTN.setForeground(new java.awt.Color(0, 0, 0));
+        savequiz1BTN.setForeground(new java.awt.Color(255, 255, 255));
         savequiz1BTN.setText("Save Quiz");
         savequiz1BTN.addActionListener(this::savequiz1BTNActionPerformed);
 
@@ -928,7 +949,6 @@ public class Home extends javax.swing.JFrame {
             .addGroup(jPanel14Layout.createSequentialGroup()
                 .addGap(25, 25, 25)
                 .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(question1LBL)
                     .addComponent(questionjTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 1126, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel14Layout.createSequentialGroup()
                         .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -951,8 +971,8 @@ public class Home extends javax.swing.JFrame {
                                             .addComponent(choicejTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 866, javax.swing.GroupLayout.PREFERRED_SIZE))))
                                 .addGap(26, 26, 26)))
                         .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(correctanswerLBL)
-                            .addComponent(correctanswertxtField, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(correctanswertxtField, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(correctanswerLBL)))
                     .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                         .addGroup(jPanel14Layout.createSequentialGroup()
                             .addComponent(DjRadioButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -961,7 +981,8 @@ public class Home extends javax.swing.JFrame {
                         .addGroup(jPanel14Layout.createSequentialGroup()
                             .addComponent(addquestion1BTN, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(15, 15, 15)
-                            .addComponent(savequiz1BTN, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(savequiz1BTN, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(question1LBL, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(27, 27, 27))
         );
         jPanel14Layout.setVerticalGroup(
@@ -969,156 +990,179 @@ public class Home extends javax.swing.JFrame {
             .addGroup(jPanel14Layout.createSequentialGroup()
                 .addGap(12, 12, 12)
                 .addComponent(question1LBL, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(6, 6, 6)
-                .addComponent(questionjTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(12, 12, 12)
-                .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel14Layout.createSequentialGroup()
-                        .addGap(1, 1, 1)
-                        .addComponent(ARadioButton1))
-                    .addComponent(choicejTextField10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel14Layout.createSequentialGroup()
-                        .addGap(3, 3, 3)
-                        .addComponent(correctanswerLBL)))
                 .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel14Layout.createSequentialGroup()
                         .addGap(6, 6, 6)
+                        .addComponent(questionjTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
                         .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel14Layout.createSequentialGroup()
-                                .addGap(9, 9, 9)
-                                .addComponent(BjRadioButton2))
-                            .addComponent(correctanswertxtField, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(1, 1, 1)
+                                .addComponent(ARadioButton1))
+                            .addComponent(choicejTextField10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel14Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel14Layout.createSequentialGroup()
+                                        .addGap(9, 9, 9)
+                                        .addComponent(BjRadioButton2))
+                                    .addComponent(correctanswertxtField, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel14Layout.createSequentialGroup()
+                                .addGap(14, 14, 14)
+                                .addComponent(choicejTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(6, 6, 6)
+                        .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel14Layout.createSequentialGroup()
+                                .addGap(1, 1, 1)
+                                .addComponent(CRadioButton3))
+                            .addComponent(choicejTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(6, 6, 6)
+                        .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(DjRadioButton4)
+                            .addComponent(choicejTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(28, 28, 28)
+                        .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(addquestion1BTN, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(savequiz1BTN, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel14Layout.createSequentialGroup()
-                        .addGap(14, 14, 14)
-                        .addComponent(choicejTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(6, 6, 6)
-                .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel14Layout.createSequentialGroup()
-                        .addGap(1, 1, 1)
-                        .addComponent(CRadioButton3))
-                    .addComponent(choicejTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(6, 6, 6)
-                .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(DjRadioButton4)
-                    .addComponent(choicejTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(28, 28, 28)
-                .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(addquestion1BTN, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(savequiz1BTN, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(75, 75, 75)
+                        .addComponent(correctanswerLBL))))
         );
 
-        jPanel1.add(jPanel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 340, 1178, 330));
+        jPanel1.add(jPanel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 360, 1178, 330));
 
-        jLabel25.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
-        jLabel25.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel25.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
+        jLabel25.setForeground(new java.awt.Color(38, 54, 105));
         jLabel25.setText("Fill in the details below to create your quiz.");
-        jPanel1.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 40, 250, 20));
+        jPanel1.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 50, 330, 20));
 
         jTabbedPane2.addTab("Create Quiz", jPanel1);
 
-        jPanel5.setBackground(new java.awt.Color(204, 204, 204));
+        jPanel5.setBackground(new java.awt.Color(236, 240, 246));
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel26.setFont(new java.awt.Font("Segoe UI", 3, 30)); // NOI18N
-        jLabel26.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel26.setForeground(new java.awt.Color(38, 54, 105));
         jLabel26.setText("Take quiz");
         jPanel5.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(33, 16, 141, -1));
 
         jLabel27.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
-        jLabel27.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel27.setForeground(new java.awt.Color(38, 54, 105));
         jLabel27.setText("Answer the question and click next.");
         jPanel5.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, -1, -1));
 
+        jPanel15.setBackground(new java.awt.Color(232, 236, 242));
+        jPanel15.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jPanel15.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         questiontrackjProgressBar1.setForeground(new java.awt.Color(102, 102, 255));
-        jPanel15.add(questiontrackjProgressBar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 28, 1240, 13));
+        jPanel15.add(questiontrackjProgressBar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 28, 1150, 13));
 
         jLabel28.setText("Question 1of 5");
-        jPanel15.add(jLabel28, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 10, 96, -1));
+        jPanel15.add(jLabel28, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 10, 96, -1));
 
         questionjLabel29.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        questionjLabel29.setForeground(new java.awt.Color(0, 0, 0));
         questionjLabel29.setText("What is the capital of Philippines?");
         jPanel15.add(questionjLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 53, -1, -1));
 
         AjRadioButton5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        AjRadioButton5.setForeground(new java.awt.Color(0, 0, 0));
         AjRadioButton5.setText("A.");
         jPanel15.add(AjRadioButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 81, -1, -1));
 
         BjRadioButton6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        BjRadioButton6.setForeground(new java.awt.Color(0, 0, 0));
         BjRadioButton6.setText("B.");
         jPanel15.add(BjRadioButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 112, -1, -1));
 
         CjRadioButton7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        CjRadioButton7.setForeground(new java.awt.Color(0, 0, 0));
         CjRadioButton7.setText("C.");
         CjRadioButton7.addActionListener(this::CjRadioButton7ActionPerformed);
         jPanel15.add(CjRadioButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 143, 40, -1));
 
         DjRadioButton8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        DjRadioButton8.setForeground(new java.awt.Color(0, 0, 0));
         DjRadioButton8.setText("D.");
         DjRadioButton8.addActionListener(this::DjRadioButton8ActionPerformed);
         jPanel15.add(DjRadioButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 174, -1, -1));
 
         choicejLabel30.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        choicejLabel30.setForeground(new java.awt.Color(0, 0, 0));
         choicejLabel30.setText("Cebu");
         jPanel15.add(choicejLabel30, new org.netbeans.lib.awtextra.AbsoluteConstraints(69, 82, 1180, -1));
 
         choicejLabel31.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        choicejLabel31.setForeground(new java.awt.Color(0, 0, 0));
         choicejLabel31.setText("Manila");
         jPanel15.add(choicejLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(69, 113, 1180, -1));
 
         choicejLabel32.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        choicejLabel32.setForeground(new java.awt.Color(0, 0, 0));
         choicejLabel32.setText("Davao");
         jPanel15.add(choicejLabel32, new org.netbeans.lib.awtextra.AbsoluteConstraints(69, 144, 1180, -1));
 
         choicejLabel33.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        choicejLabel33.setForeground(new java.awt.Color(0, 0, 0));
         choicejLabel33.setText("Baguio");
         jPanel15.add(choicejLabel33, new org.netbeans.lib.awtextra.AbsoluteConstraints(69, 175, 1170, -1));
 
+        back1BTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         back1BTN.setText("Back");
         jPanel15.add(back1BTN, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 227, 163, 45));
 
+        next1BTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         next1BTN.setText("Next");
         jPanel15.add(next1BTN, new org.netbeans.lib.awtextra.AbsoluteConstraints(215, 227, 163, 45));
 
-        jPanel5.add(jPanel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(33, 85, 1267, 287));
+        jPanel5.add(jPanel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 90, 1180, 287));
 
-        scoreresultsjLabel34.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        scoreresultsjLabel34.setForeground(new java.awt.Color(0, 0, 0));
+        jPanel16.setBackground(new java.awt.Color(232, 236, 242));
+        jPanel16.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        scoreresultsjLabel34.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        scoreresultsjLabel34.setForeground(new java.awt.Color(38, 54, 105));
         scoreresultsjLabel34.setText("Score Results");
 
-        jLabel35.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel35.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel35.setForeground(new java.awt.Color(38, 54, 105));
         jLabel35.setText("Your results are ready");
 
-        jPanel18.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel18.setBackground(new java.awt.Color(248, 250, 252));
+        jPanel18.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        quizresultjLabel36.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        quizresultjLabel36.setForeground(new java.awt.Color(0, 0, 0));
+        quizresultjLabel36.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        quizresultjLabel36.setForeground(new java.awt.Color(38, 54, 105));
         quizresultjLabel36.setText("Quiz Title");
 
-        questionresultjLabel37.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        questionresultjLabel37.setForeground(new java.awt.Color(0, 0, 0));
+        questionresultjLabel37.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        questionresultjLabel37.setForeground(new java.awt.Color(38, 54, 105));
         questionresultjLabel37.setText("Total Questions");
 
-        correctanswerresultjLabel38.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        correctanswerresultjLabel38.setForeground(new java.awt.Color(0, 0, 0));
+        correctanswerresultjLabel38.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        correctanswerresultjLabel38.setForeground(new java.awt.Color(38, 54, 105));
         correctanswerresultjLabel38.setText("Correct Answers");
 
-        wronganwswerresultjLabel39.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        wronganwswerresultjLabel39.setForeground(new java.awt.Color(0, 0, 0));
+        wronganwswerresultjLabel39.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        wronganwswerresultjLabel39.setForeground(new java.awt.Color(38, 54, 105));
         wronganwswerresultjLabel39.setText("Wrong Answers");
 
         jLabel40.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel40.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel40.setForeground(new java.awt.Color(38, 54, 105));
         jLabel40.setText("Math Quiz ");
 
-        numberofquestionsjLabel41.setForeground(new java.awt.Color(0, 0, 0));
+        numberofquestionsjLabel41.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        numberofquestionsjLabel41.setForeground(new java.awt.Color(38, 54, 105));
         numberofquestionsjLabel41.setText("5");
 
-        numbercorrectanswerjLabel42.setForeground(new java.awt.Color(0, 0, 0));
+        numbercorrectanswerjLabel42.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        numbercorrectanswerjLabel42.setForeground(new java.awt.Color(38, 54, 105));
         numbercorrectanswerjLabel42.setText("4");
 
-        numberwronganswersjLabel43.setForeground(new java.awt.Color(0, 0, 0));
+        numberwronganswersjLabel43.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        numberwronganswersjLabel43.setForeground(new java.awt.Color(38, 54, 105));
         numberwronganswersjLabel43.setText("1");
 
         javax.swing.GroupLayout jPanel18Layout = new javax.swing.GroupLayout(jPanel18);
@@ -1165,18 +1209,20 @@ public class Home extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel17.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel17.setBackground(new java.awt.Color(248, 250, 252));
+        jPanel17.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
         jLabel44.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel44.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel44.setForeground(new java.awt.Color(38, 54, 105));
         jLabel44.setText("Your Score");
 
-        scoreresultsjLabel45.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        scoreresultsjLabel45.setForeground(new java.awt.Color(0, 0, 0));
+        scoreresultsjLabel45.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        scoreresultsjLabel45.setForeground(new java.awt.Color(38, 54, 105));
         scoreresultsjLabel45.setText("4/5");
 
         scorepercentresultjLabel46.setBackground(new java.awt.Color(255, 255, 255));
         scorepercentresultjLabel46.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        scorepercentresultjLabel46.setForeground(new java.awt.Color(38, 54, 105));
         scorepercentresultjLabel46.setText("0%");
 
         javax.swing.GroupLayout jPanel17Layout = new javax.swing.GroupLayout(jPanel17);
@@ -1205,7 +1251,7 @@ public class Home extends javax.swing.JFrame {
                 .addComponent(jLabel44, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(scoreresultsjLabel45)
-                .addContainerGap(36, Short.MAX_VALUE))
+                .addContainerGap(34, Short.MAX_VALUE))
         );
 
         backhomejButton12.setBackground(new java.awt.Color(102, 0, 255));
@@ -1221,14 +1267,14 @@ public class Home extends javax.swing.JFrame {
             .addGroup(jPanel16Layout.createSequentialGroup()
                 .addGap(75, 75, 75)
                 .addComponent(jPanel18, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 98, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
                 .addComponent(jPanel17, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(115, 115, 115))
             .addGroup(jPanel16Layout.createSequentialGroup()
                 .addGap(72, 72, 72)
                 .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel35, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(scoreresultsjLabel34))
+                    .addComponent(scoreresultsjLabel34)
+                    .addComponent(jLabel35, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel16Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -1251,13 +1297,18 @@ public class Home extends javax.swing.JFrame {
                 .addGap(28, 28, 28))
         );
 
-        jPanel5.add(jPanel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(135, 384, -1, -1));
+        jPanel5.add(jPanel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 390, -1, -1));
 
+        jButton2.setBackground(new java.awt.Color(38, 54, 105));
+        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton2.setForeground(new java.awt.Color(255, 255, 255));
         jButton2.setText("Start Quiz");
-        jPanel5.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 30, 120, 40));
+        jPanel5.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1100, 30, 120, 40));
 
+        quizPickerCombo.setBackground(new java.awt.Color(38, 54, 105));
+        quizPickerCombo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         quizPickerCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel5.add(quizPickerCombo, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 30, 120, 40));
+        jPanel5.add(quizPickerCombo, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 30, 120, 40));
 
         jTabbedPane2.addTab("Take Quiz", jPanel5);
 
@@ -1299,12 +1350,13 @@ public class Home extends javax.swing.JFrame {
 
         jTabbedPane2.addTab("Manage quiz", jPanel10);
 
-        jPanel19.setBackground(new java.awt.Color(245, 246, 250));
+        jPanel19.setBackground(new java.awt.Color(236, 240, 246));
 
-        jLabel49.setFont(new java.awt.Font("Segoe UI", 3, 30)); // NOI18N
-        jLabel49.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel49.setFont(new java.awt.Font("Segoe UI", 3, 35)); // NOI18N
+        jLabel49.setForeground(new java.awt.Color(38, 54, 105));
         jLabel49.setText("History");
 
+        jTable2.setBackground(new java.awt.Color(232, 236, 242));
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
@@ -1332,11 +1384,15 @@ public class Home extends javax.swing.JFrame {
             }
         });
         jTable2.setFillsViewportHeight(true);
-        jTable2.setGridColor(new java.awt.Color(205, 210, 220));
+        jTable2.setGridColor(new java.awt.Color(0, 0, 0));
         jTable2.setRowHeight(34);
         jTable2.setShowHorizontalLines(true);
         jTable2.setShowVerticalLines(true);
         jScrollPane2.setViewportView(jTable2);
+
+        jLabel19.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel19.setForeground(new java.awt.Color(38, 54, 105));
+        jLabel19.setText("View your quiz history here.");
 
         javax.swing.GroupLayout jPanel19Layout = new javax.swing.GroupLayout(jPanel19);
         jPanel19.setLayout(jPanel19Layout);
@@ -1345,18 +1401,25 @@ public class Home extends javax.swing.JFrame {
             .addGroup(jPanel19Layout.createSequentialGroup()
                 .addGap(40, 40, 40)
                 .addGroup(jPanel19Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel49)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 1200, Short.MAX_VALUE))
-                .addGap(40, 40, 40))
+                    .addGroup(jPanel19Layout.createSequentialGroup()
+                        .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel19Layout.createSequentialGroup()
+                        .addGroup(jPanel19Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel49)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 1200, Short.MAX_VALUE))
+                        .addGap(40, 40, 40))))
         );
         jPanel19Layout.setVerticalGroup(
             jPanel19Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel19Layout.createSequentialGroup()
-                .addGap(29, 29, 29)
+                .addGap(20, 20, 20)
                 .addComponent(jLabel49)
-                .addGap(27, 27, 27)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel19)
+                .addGap(21, 21, 21)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(138, Short.MAX_VALUE))
+                .addContainerGap(121, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel22Layout = new javax.swing.GroupLayout(jPanel22);
@@ -1365,7 +1428,7 @@ public class Home extends javax.swing.JFrame {
             jPanel22Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel22Layout.createSequentialGroup()
                 .addComponent(jPanel19, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGap(0, 70, Short.MAX_VALUE))
         );
         jPanel22Layout.setVerticalGroup(
             jPanel22Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1374,50 +1437,79 @@ public class Home extends javax.swing.JFrame {
 
         jTabbedPane2.addTab("History", jPanel22);
 
-        getContentPane().add(jTabbedPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 0, 1350, 790));
+        getContentPane().add(jTabbedPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 0, 1350, 790));
 
-        jPanel2.setBackground(new java.awt.Color(51, 0, 204));
+        jPanel2.setBackground(new java.awt.Color(26, 42, 85));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Tw Cen MT Condensed Extra Bold", 1, 50)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("QuizMaker");
-        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 160, 60));
+        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 230, 60));
 
+        jButton1.setBackground(new java.awt.Color(38, 54, 105));
+        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Home");
+        jButton1.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 15, 20, 15));
         jButton1.addActionListener(this::jButton1ActionPerformed);
-        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 100, 140, 60));
+        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 180, 140, 60));
 
+        CreateQuizBTN.setBackground(new java.awt.Color(38, 54, 105));
+        CreateQuizBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        CreateQuizBTN.setForeground(new java.awt.Color(255, 255, 255));
         CreateQuizBTN.setText("Create Quiz");
         CreateQuizBTN.addActionListener(this::CreateQuizBTNActionPerformed);
-        jPanel2.add(CreateQuizBTN, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, 140, 60));
+        jPanel2.add(CreateQuizBTN, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 250, 140, 60));
 
+        jButton3.setBackground(new java.awt.Color(38, 54, 105));
+        jButton3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jButton3.setForeground(new java.awt.Color(255, 255, 255));
         jButton3.setText("Log Out");
         jButton3.addActionListener(this::jButton3ActionPerformed);
-        jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 710, 140, 60));
+        jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 710, 140, 60));
 
+        jButton4.setBackground(new java.awt.Color(38, 54, 105));
+        jButton4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jButton4.setForeground(new java.awt.Color(255, 255, 255));
         jButton4.setText("Take Quiz");
         jButton4.addActionListener(this::jButton4ActionPerformed);
-        jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 240, 140, 60));
+        jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 320, 140, 60));
 
+        jButton6.setBackground(new java.awt.Color(38, 54, 105));
+        jButton6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jButton6.setForeground(new java.awt.Color(255, 255, 255));
         jButton6.setText("History");
-        jPanel2.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 380, 140, 60));
+        jButton6.addActionListener(this::jButton6ActionPerformed);
+        jPanel2.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 460, 140, 60));
 
+        jButton7.setBackground(new java.awt.Color(38, 54, 105));
+        jButton7.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jButton7.setForeground(new java.awt.Color(255, 255, 255));
         jButton7.setText("Manage Quizzes");
-        jPanel2.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, 140, 60));
+        jButton7.addActionListener(this::jButton7ActionPerformed);
+        jPanel2.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 390, 140, 60));
 
-        jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 25)); // NOI18N
+        jLabel17.setFont(new java.awt.Font("Tw Cen MT Condensed Extra Bold", 1, 46)); // NOI18N
         jLabel17.setForeground(new java.awt.Color(255, 255, 255));
         jLabel17.setText("System");
-        jPanel2.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 50, -1, -1));
+        jPanel2.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, -1, -1));
 
-        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 210, 800));
+        jSeparator1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 140, 260, 20));
+
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 280, 800));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-
+    int choice = JOptionPane.showConfirmDialog(this,
+            "Are you sure you want to log out?",
+            "Log Out", JOptionPane.YES_NO_OPTION);
+    if (choice == JOptionPane.YES_OPTION) {
+        System.exit(0);  
+    }
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void CreateQuizBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateQuizBTNActionPerformed
@@ -1485,6 +1577,14 @@ public class Home extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_DjRadioButton8ActionPerformed
 
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+        jTabbedPane2.setSelectedIndex(4);
+    }//GEN-LAST:event_jButton6ActionPerformed
+
+    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+       jTabbedPane2.setSelectedIndex(3);
+    }//GEN-LAST:event_jButton7ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -1551,6 +1651,7 @@ public class Home extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel25;
@@ -1590,6 +1691,7 @@ public class Home extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JSeparator jSeparator1;
     private javax.swing.JTabbedPane jTabbedPane2;
     private javax.swing.JTable jTable2;
     private javax.swing.JButton next1BTN;
