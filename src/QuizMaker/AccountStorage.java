@@ -23,20 +23,20 @@ public class AccountStorage {
     public static boolean checkAccount(String email, String password) {
         try {
             File file = new File("accounts.txt");
-            Scanner reader = new Scanner(file);
+            Scanner scan = new Scanner(file);
 
-            while (reader.hasNextLine()) {
-                String line = reader.nextLine();
+            while (scan.hasNextLine()) {
+                String line = scan.nextLine();
                 String[] account = line.split(",");
 
                 if (account[0].equals(email)
                         && account[1].equals(password)) {
-                    reader.close();
+                    scan.close();
                     return true;
                 }
             }
 
-            reader.close();
+            scan.close();
 
         } catch (Exception e) {
             return false;

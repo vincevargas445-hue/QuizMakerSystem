@@ -1,6 +1,5 @@
 package QuizMaker;
 
-/** One multiple-choice question with four choices (A, B, C, D).*/
 public class Question {
 
     private String text;
