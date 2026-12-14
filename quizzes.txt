@@ -1,80 +1,68 @@
 QUIZ
-quiz 1
-math practice
-2
-1+1=
-2
-3
+Testing
+History
 5
-1
+What is the largest island in the Philippines?
+Luzon
+Visayas
+Mindanao
+Palawan
 0
-2+2=
+What is the capital of the Philippines?
+Quezon 
+Davao
+Manila
+Cebu 
 2
+What is the national animal of the Philippines?
+Tamaraw
+Carabaw
+Tarsier
+Sea turtle
+2
+What is the currency of the Phillipines?
+Dollar
+Baht
+Yen
+Peso
 3
-5
-4
-3
+Which sports is the official national sport of Philippines?
+Arnis
+Boxing
+Volleyball
+Basketball
+0
 QUIZ
-Quiz 2
+Try 
 Math
-3
-1+1=
+5
+1 + 1 =
 2
+7
 4
 6
-8
 0
-2+2=
+2 + 2 =
+3
+6
 4
+9
+2
+3 + 3 =
+6
 8
-12
+7
+3
+0
+4 + 4 =
+5
+8
+6
 10
-0
-10+10=
-20
-30
-40
-20
+1
+5 + 5
+8
+7
+6
+10
 3
-QUIZ
-try
-try
-3
-nkgng
-ogn
-b
- bm
-bb
-0
-nbv
-qqq
-kk
-dd
-ss
-2
-,gg
-mf 
-f f
-f f
-rr
-1
-QUIZ
-try2
-eyy
-1
-h
-w
-w
-e
-d
-2
-QUIZ
-ffy
-hf3b
-1
-hfb
-nwcbh
-jcb
-nfu
-uc
-0

@@ -86,13 +86,9 @@ public class Home extends javax.swing.JFrame {
         
         
     }
-    
-    
-    
-    
-       
+
     //  CREATE QUIZ
-    private void addQuestion() {
+       private void addQuestion() {
         int target = (Integer) numberofquestionsjSpinner1.getValue();
         if (draftQuestions.size() >= target) {
             warn("You already added " + target + " questions. Save the quiz now.");
@@ -118,6 +114,11 @@ public class Home extends javax.swing.JFrame {
                 return;
             }
         }
+        String duplicateWarning = findDuplicateChoice(choices);
+        if (duplicateWarning != null) {
+            warn(duplicateWarning);
+            return;
+        }
         if (correct == -1) {
             warn("Please select the correct answer.");
             return;
@@ -127,7 +128,21 @@ public class Home extends javax.swing.JFrame {
         clearQuestionForm();
         updateQuestionHeader();
     }
-
+       
+           // Returns a warning message if two choices have the same answer
+    private String findDuplicateChoice(String[] choices) {
+        String letters = "ABCD";
+        for (int i = 0; i < choices.length; i++) {
+            for (int j = i + 1; j < choices.length; j++) {
+                if (choices[i].trim().equalsIgnoreCase(choices[j].trim())) {
+                    return "Choice " + letters.charAt(i) + " and choice " + letters.charAt(j)
+                            + " have the same answer.\nPlease make each choice different. The question was not added.";
+                }
+            }
+        }
+        return null;
+    }
+    
     private void saveQuiz() {
         String title = quiztitlejTextField2.getText();
         String subject = subjectjTextField4.getText();

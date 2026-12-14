@@ -44,37 +44,37 @@ public class SignUp extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel4.setBackground(new java.awt.Color(204, 204, 204));
+        jPanel4.setBackground(new java.awt.Color(236, 240, 246));
         jPanel4.setForeground(new java.awt.Color(0, 0, 0));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel2.setBackground(new java.awt.Color(51, 0, 204));
+        jPanel2.setBackground(new java.awt.Color(26, 42, 85));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setFont(new java.awt.Font("Calibri", 1, 48)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Tw Cen MT Condensed Extra Bold", 1, 53)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("QuizMaker");
-        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 230, 60));
+        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 250, 60));
 
-        jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel17.setFont(new java.awt.Font("Tw Cen MT Condensed Extra Bold", 1, 47)); // NOI18N
         jLabel17.setForeground(new java.awt.Color(255, 255, 255));
         jLabel17.setText("System");
-        jPanel2.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 70, -1, -1));
+        jPanel2.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, -1, -1));
 
-        jPanel4.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(-10, 0, 260, 800));
+        jPanel4.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(-10, 0, 270, 800));
 
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
         jPanel4.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 170, 210, 40));
 
         txtFullName.setBackground(new java.awt.Color(102, 102, 102));
-        txtFullName.setForeground(new java.awt.Color(51, 51, 51));
+        txtFullName.setForeground(new java.awt.Color(38, 54, 105));
         txtFullName.setText("Full Name");
         jPanel4.add(txtFullName, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 210, -1, -1));
 
         jTextField2.addActionListener(this::jTextField2ActionPerformed);
         jPanel4.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 240, 210, 40));
 
-        txtEmail.setForeground(new java.awt.Color(51, 51, 51));
+        txtEmail.setForeground(new java.awt.Color(38, 54, 105));
         txtEmail.setText("Email");
         jPanel4.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 280, -1, -1));
 
@@ -84,11 +84,11 @@ public class SignUp extends javax.swing.JFrame {
         jPasswordField2.addActionListener(this::jPasswordField2ActionPerformed);
         jPanel4.add(jPasswordField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 380, 210, 40));
 
-        txtPassword.setForeground(new java.awt.Color(51, 51, 51));
+        txtPassword.setForeground(new java.awt.Color(38, 54, 105));
         txtPassword.setText("Password");
         jPanel4.add(txtPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 350, -1, -1));
 
-        txtConfirmPassword.setForeground(new java.awt.Color(51, 51, 51));
+        txtConfirmPassword.setForeground(new java.awt.Color(38, 54, 105));
         txtConfirmPassword.setText("Confirm Password");
         jPanel4.add(txtConfirmPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 420, -1, -1));
 
@@ -97,7 +97,7 @@ public class SignUp extends javax.swing.JFrame {
         jButton1.addActionListener(this::jButton1ActionPerformed);
         jPanel4.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 450, 210, 40));
 
-        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel6.setForeground(new java.awt.Color(38, 54, 105));
         jLabel6.setText("Already have an account?");
         jPanel4.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 500, -1, -1));
 
@@ -108,15 +108,15 @@ public class SignUp extends javax.swing.JFrame {
         jPanel4.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 530, 190, 40));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 3, 48)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel7.setForeground(new java.awt.Color(38, 54, 105));
         jLabel7.setText("Sign Up");
-        jPanel4.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 30, -1, -1));
+        jPanel4.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 40, -1, -1));
 
         jLabel8.setBackground(new java.awt.Color(0, 0, 0));
         jLabel8.setFont(new java.awt.Font("Segoe UI", 3, 24)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel8.setForeground(new java.awt.Color(38, 54, 105));
         jLabel8.setText("Create your account");
-        jPanel4.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 90, -1, -1));
+        jPanel4.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 110, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -149,7 +149,6 @@ public class SignUp extends javax.swing.JFrame {
     }//GEN-LAST:event_jPasswordField2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
 
         String name = jTextField1.getText();
         String email = jTextField2.getText();
@@ -169,10 +168,19 @@ public class SignUp extends javax.swing.JFrame {
         } else {
 
             AccountStorage.saveAccount(email, password);
+            clearFields();
 
             JOptionPane.showMessageDialog(this, "Registration Successful!");
-
         }
+    }
+
+    private void clearFields() {
+        jTextField1.setText("");
+        jTextField2.setText("");
+        jPasswordField1.setText("");
+        jPasswordField2.setText("");
+        jTextField1.requestFocusInWindow();
+
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
